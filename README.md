@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Fastor App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple and elegant React-based restaurant discovery application where users can log in using their mobile number, verify OTP, and explore nearby restaurants.  
+It also features detailed restaurant pages with an interactive image canvas where users can reposition the Fastor logo and share or download the customized image.
 
-## Available Scripts
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Login and OTP verification (mocked for demo)
+- Restaurant list with name, address, and ratings
+- Restaurant details page with draggable Fastor logo
+- Session persistence using `localStorage`
+- Image share/download support using Web Share API
+- Responsive and modern UI with smooth layout
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- React.js – Component-based UI  
+- React Router DOM – For navigation and protected routes  
+- CSS3 – For styling and layout  
+- LocalStorage – For login persistence  
+- Mock API – For simulated restaurant data  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+## ⚙️ Installation and Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+To run this project locally, follow these steps:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Clone the repository
+git clone https://github.com/divyalakshmi519/fastor-app.git
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Navigate to the project folder
+cd fastor-app
 
-### `npm run eject`
+# Install dependencies
+npm install
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# Start the development server
+npm start
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Your app will be available at: http://localhost:3000
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+**Login Flow**
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Enter your 10-digit mobile number on the login page.  
+- On the OTP screen, use the mock OTP: `123456`.  
+- After verification, you’ll be redirected to the **Restaurant List**.  
+- Click on any restaurant card to view its details.  
+- Drag the **Fastor logo** over the restaurant image to share or download it.  
 
-## Learn More
+**Project Routes**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Route | Description |
+|-------|--------------|
+| `/login` | Login with mobile number |
+| `/otp` | Enter mock OTP (`123456`) |
+| `/list` | View list of nearby restaurants |
+| `/detail/:id` | View detailed restaurant info with draggable logo |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+**Mock Data**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Restaurant data is loaded from **`mockData.js`** and includes:  
+- Restaurant Name  
+- Address  
+- Rating  
+- Image URL  
 
-### Analyzing the Bundle Size
+**Highlights**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Lightweight, fast, and beginner-friendly React setup  
+- Protected routes with persistent authentication  
+- Clean and responsive UI inspired by food delivery apps  
+- Easy to customize and extend for learning or production use
 
-### Making a Progressive Web App
+**Live App:** [https://6908c88c462edb59087b6788--fastor-app.netlify.app/](https://6908c88c462edb59087b6788--fastor-app.netlify.app/)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**Author:** Beeraka Satya Venkata Divya Lakshmi
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
