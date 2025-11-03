@@ -3,11 +3,16 @@ import "./index.css";
 
 const Otp = ({ phone, onVerified }) => {
   const [otp, setOtp] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (otp === "123456") {
-      onVerified();
+      setShowPopup(true);
+      setTimeout(() => {
+        setShowPopup(false);
+        onVerified();
+      }, 1500);
     } else {
       alert("Invalid OTP! Try 123456");
     }
@@ -32,6 +37,14 @@ const Otp = ({ phone, onVerified }) => {
           </button>
         </form>
       </div>
+
+      {showPopup && (
+        <div className="popup">
+          <div className="popup-content">
+            Successfully Logged In!
+          </div>
+        </div>
+      )}
     </div>
   );
 };

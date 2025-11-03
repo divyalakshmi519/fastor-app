@@ -1,43 +1,78 @@
 import React, { useEffect, useState } from "react";
 import "./index.css";
-import fastorLogo from "../../assets/fastor-logo.png";
+import { fetchRestaurants } from "../../api/apiService";
+import { useNavigate } from "react-router-dom";
+import logoImage from "../../assets/fastor-logo.png";
 
-const mockRestaurants = [
-  { id: 1, name: "Spice Garden", rating: 4.3, address: "MG Road, Bengaluru", imageURL: "https://placehold.co/400x300/orange/white?text=Spice+Garden" },
-  { id: 2, name: "Ocean View", rating: 4.7, address: "Beach Road, Vizag", imageURL: "https://placehold.co/400x300/blue/white?text=Ocean+View" },
-  { id: 3, name: "Green Leaf Café", rating: 4.2, address: "Park Street, Kolkata", imageURL: "https://placehold.co/400x300/green/white?text=Green+Leaf" },
-  { id: 4, name: "Urban Tadka", rating: 4.5, address: "Powai, Mumbai", imageURL: "https://placehold.co/400x300/red/white?text=Urban+Tadka" },
-  { id: 5, name: "BBQ Nation", rating: 4.6, address: "Banjara Hills, Hyderabad", imageURL: "https://placehold.co/400x300/brown/white?text=BBQ+Nation" },
-  { id: 6, name: "Cafe Mocha", rating: 4.1, address: "Connaught Place, Delhi", imageURL: "https://placehold.co/400x300/gray/white?text=Cafe+Mocha" },
-];
-
-const RestaurantList = ({ onSelect, onLogout }) => {
-  const [restaurants, setRestaurants] = useState([]);
+export default function RestaurantList({ onLogout }) {
+  const [list, setList] = useState([]);    
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    setTimeout(() => setRestaurants(mockRestaurants), 300);
+    let isMounted = true;
+    setLoading(true);
+
+    fetchRestaurants()
+      .then((data) => {
+        if (isMounted) {
+          setList(Array.isArray(data) ? data : []);  
+        }
+      })
+      .catch(() => alert("Failed to load restaurants"))
+      .finally(() => {
+        if (isMounted) setLoading(false);
+      });
+
+    return () => { isMounted = false; }; 
   }, []);
 
-  return (
-    <div className="list-container">
-      <div className="list-header">
-        <img src={fastorLogo} alt="Fastor Logo" className="fastor-logo" />
-        <h2 className="list-title">Nearby Restaurants</h2>
-        <button className="logout-btn" onClick={onLogout}>Logout</button>
-      </div>
+  const handleCard = (id) => {
+    navigate(`/detail/${id}`);
+  };
 
-      <div className="restaurant-grid">
-        {restaurants.map((r) => (
-          <div key={r.id} className="restaurant-card" onClick={() => onSelect(r)}>
-            <img src={r.imageURL} alt={r.name} className="restaurant-img" />
-            <h3>{r.name}</h3>
-            <p>{r.address}</p>
-            <span className="rating">⭐ {r.rating}</span>
+  if (loading) {
+    return <p className="loading-text">Loading...</p>;
+  }
+
+  if (!list.length) {
+    return <p className="no-data">No restaurants found.</p>;
+  }
+
+  return (
+    <div className="list-root container">
+      <header className="header">
+        <div className="logo-title">
+          <img src={logoImage} alt="logo" className="logo" />
+          <h2>Nearby Restaurants</h2>
+        </div>
+        <button
+          className="btn secondary"
+          onClick={() => {
+            localStorage.removeItem("isAuthenticated");
+            navigate("/login");
+          }}
+        >
+          Logout
+        </button>
+      </header>
+
+      <div className="grid">
+        {list.map((r) => (
+          <div
+            key={r.id}
+            className="card"
+            onClick={() => handleCard(r.id)}
+          >
+            <img src={r.imageURL} alt={r.name} className="card-img" />
+            <div className="card-body">
+              <h3>{r.name}</h3>
+              <p className="muted">{r.address}</p>
+              <div className="rating">⭐ {r.rating}</div>
+            </div>
           </div>
         ))}
       </div>
     </div>
   );
-};
-
-export default RestaurantList;
+}

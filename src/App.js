@@ -1,82 +1,68 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import {Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import Login from "./components/Login";
 import Otp from "./components/Otp";
 import RestaurantList from "./components/RestaurantList";
 import RestaurantDetail from "./components/RestaurantDetail";
-import "./App.css";
 
-function App() {
-  const [step, setStep] = useState("login");
-  const [phone, setPhone] = useState("");
-  const [selectedRestaurant, setSelectedRestaurant] = useState(null);
-  const [popup, setPopup] = useState("");
+function AppRoutes() {
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    localStorage.getItem("isAuthenticated") === "true"
+  );
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const savedStep = localStorage.getItem("step");
-    const savedPhone = localStorage.getItem("phone");
-    if (savedStep && savedPhone) {
-      setStep(savedStep);
-      setPhone(savedPhone);
-    }
+    const auth = localStorage.getItem("isAuthenticated") === "true";
+    setIsAuthenticated(auth);
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem("step", step);
+  const handleLogin = (phone) => {
     localStorage.setItem("phone", phone);
-  }, [step, phone]);
-
-  const handleLoginNext = (phoneNumber) => {
-    setPhone(phoneNumber);
-    setStep("otp");
+    navigate("/otp");
   };
 
   const handleOtpVerified = () => {
-    setPopup("OTP Verified Successfully!");
-    setTimeout(() => {
-      setPopup("");
-      setStep("list");
-    }, 1200);
-  };
-
-  const handleSelectRestaurant = (restaurant) => {
-    setSelectedRestaurant(restaurant);
-    setStep("detail");
-  };
-
-  const handleBack = () => {
-    setStep("list");
-    setSelectedRestaurant(null);
+    localStorage.setItem("isAuthenticated", "true");
+    setIsAuthenticated(true);
+    navigate("/list");
   };
 
   const handleLogout = () => {
-    setPopup("Logged out successfully!");
-    setTimeout(() => {
-      localStorage.clear(); 
-      setPopup("");
-      setStep("login");
-      setPhone("");
-      setSelectedRestaurant(null);
-    }, 1200);
+    localStorage.removeItem("isAuthenticated");
+    localStorage.removeItem("phone");
+    setIsAuthenticated(false);
+    navigate("/login");
   };
 
   return (
-    <div className="app-container">
-      {popup && <div className="popup">{popup}</div>}
-
-      {step === "login" && <Login onNext={handleLoginNext} />}
-      {step === "otp" && <Otp phone={phone} onVerified={handleOtpVerified} />}
-      {step === "list" && (
-        <RestaurantList onSelect={handleSelectRestaurant} onLogout={handleLogout} />
-      )}
-      {step === "detail" && (
-        <RestaurantDetail
-          restaurant={selectedRestaurant}
-          onBack={handleBack}
-          onLogout={handleLogout}
-        />
-      )}
-    </div>
+    <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<Login onNext={handleLogin} />} />
+      <Route path="/otp" element={<Otp onVerified={handleOtpVerified} />} />
+      <Route
+        path="/list"
+        element={
+          isAuthenticated ? (
+            <RestaurantList onLogout={handleLogout} />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route
+        path="/detail/:id"
+        element={
+          isAuthenticated ? (
+            <RestaurantDetail onLogout={handleLogout} />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
   );
 }
 
-export default App;
+export default AppRoutes;
+

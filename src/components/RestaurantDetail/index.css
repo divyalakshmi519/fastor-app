@@ -1,87 +1,124 @@
-.detail-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #f9fafc;
-  min-height: 100vh;
+.container {
+  max-width: 960px;
+  margin: 0 auto;
   padding: 20px;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+.loading-text {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 18px;
+  color: #555;
 }
 
 .detail-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  width: 100%;
-  max-width: 900px;
-  padding: 10px 0;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+  flex-wrap: wrap;
 }
 
-.back-btn {
+.detail-header h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.back {
   background: none;
   border: none;
-  color: #0077b6;
-  font-size: 1.2rem;
+  font-size: 16px;
   cursor: pointer;
-  font-weight: 500;
-  transition: color 0.3s;
+  color: #007bff;
+  transition: color 0.3s ease;
 }
 
-.back-btn:hover {
-  color: #023e8a;
+.back:hover {
+  color: #0056b3;
 }
 
-.fastor-logo {
-  height: 40px;
-}
-
-.logout-btn {
-  background-color: #e63946;
+.btn {
+  background-color: #007bff;
   color: #fff;
-  padding: 8px 16px;
   border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.detail-body {
-  text-align: center;
-  margin-top: 30px;
-}
-
-.rest-name {
-  font-size: 1.8rem;
-  color: #222;
-  margin-bottom: 15px;
-}
-
-.restaurant-canvas {
-  width: 90%;
-  max-width: 500px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.share-btn {
-  margin-top: 20px;
-  background-color: #0077b6;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
+  padding: 10px 18px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background 0.3s;
 }
 
-.share-btn:hover {
-  background-color: #023e8a;
+.btn:hover {
+  background-color: #0056b3;
 }
 
-@media (max-width: 600px) {
-  .rest-name {
-    font-size: 1.4rem;
+.btn.secondary {
+  background-color: #e53e3e;
+}
+
+.btn.secondary:hover {
+  background-color: #c53030;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.canvas-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8f8f8;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 10px;
+}
+
+.restaurant-canvas {
+  max-width: 100%;
+  border-radius: 8px;
+  cursor: grab;
+}
+
+.restaurant-canvas:active {
+  cursor: grabbing;
+}
+
+.address {
+  text-align: center;
+  font-size: 16px;
+  margin: 20px 0 10px;
+  color: #444;
+}
+
+.tip {
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .detail-header {
+    flex-direction: column;
+    align-items: center;
   }
-  .restaurant-canvas {
-    width: 100%;
+
+  .detail-header h2 {
+    margin: 10px 0;
+  }
+
+  .header-actions {
+    justify-content: center;
   }
 }
